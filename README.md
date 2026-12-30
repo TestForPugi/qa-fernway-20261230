@@ -1,6 +1,6 @@
-# Fernway Plants
+# Plume Hair & Nails
 
-The source code of the website "Fernway Plants", built with React, Vite, TypeScript, Tailwind CSS.
+The source code of the website "Plume Hair & Nails", built with React, Vite, TypeScript, Tailwind CSS.
 
 This code is yours: build it, change it and host it wherever you like.
 
@@ -37,7 +37,7 @@ The photographs are listed in `src/pugi-images.json` (one entry per place on the
 
 ### Logo and brand files
 
-Replace these files with your own versions under the same names: `public/favicon.svg`, `public/logo.svg`, `src/brand/logo-header-inverse.svg`, `src/brand/logo-header.svg`, `src/brand/logo-inverse.svg`, `src/brand/logo.svg`.
+Replace these files with your own versions under the same names: `public/favicon.svg`, `public/og.png`.
 
 ### Contact form
 

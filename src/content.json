@@ -1,0 +1,74 @@
+{
+  "lang": "en",
+  "name": "Plume Hair & Nails",
+  "description": "Plume Hair & Nails is a hair and nail salon on 412 Lindgren Avenue in Bushwick, Brooklyn: cuts, colour, gel and hand-painted nail art, with every price listed and online booking.",
+  "hero": {
+    "headline": "Plume Hair & Nails",
+    "subline": "Plume Hair & Nails is a hair and nail salon on 412 Lindgren Avenue in Bushwick, Brooklyn: cuts, colour, gel and hand-painted nail art, with every price listed and online booking."
+  },
+  "sections": [
+    {
+      "id": "services",
+      "title": "The menu",
+      "intro": "Every cut, colour and nail service with its time and price."
+    },
+    {
+      "id": "booking",
+      "title": "Book",
+      "intro": "Pick services, a stylist and a time."
+    },
+    {
+      "id": "stylists",
+      "title": "The chairs",
+      "intro": "Stylists and nail artists, and what each is known for."
+    },
+    {
+      "id": "gallery",
+      "title": "Gallery",
+      "intro": "Recent hair and nail work."
+    },
+    {
+      "id": "visit",
+      "title": "Visit",
+      "intro": "Address, transit, opening hours and house rules."
+    }
+  ],
+  "contact": {
+    "title": "Contact",
+    "phone": "(718) 555-0142",
+    "email": "hello@plumesalon.example",
+    "address": "412 Lindgren Avenue",
+    "hours": [
+      {
+        "days": [
+          2,
+          3
+        ],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "days": [
+          4,
+          5
+        ],
+        "opens": "10:00",
+        "closes": "21:00"
+      },
+      {
+        "days": [
+          6
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "days": [
+          7
+        ],
+        "opens": "10:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+}

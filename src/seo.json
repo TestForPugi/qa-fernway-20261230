@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "index": true,
+  "pages": [
+    "/"
+  ],
+  "alternates": [],
+  "indexNowKey": "6c855c6796d7ec8a16cf9e202624b0e3",
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Plume Hair & Nails",
+    "description": "Plume Hair & Nails is a hair and nail salon on 412 Lindgren Avenue in Bushwick, Brooklyn: cuts, colour, gel and hand-painted nail art, with every price listed and online booking.",
+    "telephone": "(718) 555-0142",
+    "email": "hello@plumesalon.example",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "412 Lindgren Avenue",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "NY",
+      "postalCode": "11237",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.7035,
+      "longitude": -73.9188
+    },
+    "priceRange": "$32–$260",
+    "currenciesAccepted": "USD",
+    "areaServed": [
+      {
+        "@type": "Place",
+        "name": "Bushwick"
+      },
+      {
+        "@type": "Place",
+        "name": "Brooklyn"
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Tuesday",
+          "Wednesday"
+        ],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "10:00",
+        "closes": "21:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Sunday"
+        ],
+        "opens": "10:00",
+        "closes": "17:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Signature cut & blow-dry",
+            "description": "Consult, wash, cut, round-brush finish. About 1 h."
+          },
+          "price": 85,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Curly cut",
+            "description": "Cut dry, curl by curl, diffused finish. About 1 h 15 min."
+          },
+          "price": 95,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Short cut & neck tidy",
+            "description": "Clipper or scissor, 4 weeks or shorter. About 30 min."
+          },
+          "price": 48,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Blow-dry & style",
+            "description": "Wash, smooth or bouncy, set to last. About 45 min."
+          },
+          "price": 55,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Gloss & tone",
+            "description": "Shine and a refresh between colours. About 45 min."
+          },
+          "price": 65,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Root touch-up",
+            "description": "Up to 1 inch of regrowth, one colour. About 1 h 30 min."
+          },
+          "price": 120,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Copper & fashion colour",
+            "description": "All-over vivid or copper, toner included. About 2 h 30 min."
+          },
+          "price": 210,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Balayage",
+            "description": "Hand-painted lightening, toner and gloss. About 3 h."
+          },
+          "price": 260,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Classic manicure",
+            "description": "Shape, cuticles, polish. About 30 min."
+          },
+          "price": 32,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Gel manicure",
+            "description": "Lasts 2 to 3 weeks, removal included. About 45 min."
+          },
+          "price": 48,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Hand-painted art",
+            "description": "Add to any set, up to 10 nails. About 30 min."
+          },
+          "price": 35,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Chrome French",
+            "description": "Gel base, chrome tips, glass finish. About 1 h."
+          },
+          "price": 62,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Builder gel extensions",
+            "description": "Short to mid length, shaped to you. About 1 h 30 min."
+          },
+          "price": 95,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Pedicure",
+            "description": "Soak, scrub, polish or gel. About 50 min."
+          },
+          "price": 58,
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    "employee": [
+      {
+        "@type": "Person",
+        "name": "Rosa M.",
+        "jobTitle": "Senior stylist"
+      },
+      {
+        "@type": "Person",
+        "name": "Dani K.",
+        "jobTitle": "Colour lead"
+      },
+      {
+        "@type": "Person",
+        "name": "Mei L.",
+        "jobTitle": "Nail artist"
+      },
+      {
+        "@type": "Person",
+        "name": "Jo T.",
+        "jobTitle": "Nail technician"
+      }
+    ]
+  },
+  "exampleContacts": true,
+  "pageMeta": {
+    "/": {
+      "title": "Plume Hair & Nails, Bushwick: haircuts, colour and nail art",
+      "description": "Hair and nail salon on Lindgren Avenue in Bushwick, Brooklyn. Cuts, colour, gel and hand-painted nail art. See every price, pick your stylist and book a time online."
+    }
+  },
+  "extraJsonLd": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is a haircut at Plume Hair & Nails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cuts at Plume Hair & Nails start at $48, colour at $65 and nails at $32. Every price is on the menu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Plume Hair & Nails take walk-ins?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plume Hair & Nails takes nail walk-ins every day it is open; hair appointments are booked online or by phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I move or cancel a booking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Move or cancel your Plume booking free up to 24 hours before. Later than that, or a no-show, is a $25 fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I'm running late?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plume waits 15 minutes for you. After that we shorten the service or move you to the next free time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you cut children's hair?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plume Hair & Nails cuts under-12s for $38 with Rosa, on Saturdays before noon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plume Hair & Nails takes cards, Apple Pay and cash. Tips go straight to your stylist."
+          }
+        }
+      ]
+    }
+  ]
+}

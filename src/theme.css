@@ -1,0 +1,76 @@
+/* The site's faces and rhythm (Auto v2 starter). The values come from the style system laid at the start; keep the names. */
+:root {
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body { font-family: var(--font-body); }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+/* Section headings at a display scale (showcase 08.11: "Make time for a visit." at body size beside a giant hero):
+   Tailwind's reset sets every heading to inherit, so an h2 written without a size class was body text. A size
+   class on the element still wins (a class outranks this element rule). */
+/* The page's h1 likewise (PUG-175: a cinematic hero h1 written with no size class rendered 16px/400, smaller than
+   the paragraph under it). An element rule, not :where(): it has to outrank the reset's h1 rule; a class still wins. */
+h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.25rem + 2.6vw, 3.5rem); line-height: 1.08; text-wrap: balance; }
+/* Phone floor (site review 01.11): taps of at least 44px, and a photo slot with no photo takes no room. */
+button:not([role="checkbox"]):not([role="switch"]):not([role="radio"]), header a, nav a, [role="button"] { min-height: 44px; }
+header a, nav a { display: inline-flex; align-items: center; }
+[data-photo-fallback] { display: none !important; }
+/* PUG-217: a box that holds only a missing photo (src/lib/pugi-photo.ts marks it) takes no room either. */
+[data-pugi-photo-collapsed] { display: none !important; }
+/* Accessibility floor (WCAG 2.2 AA, site quality 02.11): a focus ring keyboard users can see, the skip link
+   in index.html shown on focus, and no motion for people who asked for none. */
+:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.skip-link { position: absolute; left: 8px; top: -100px; z-index: 100; padding: 12px 16px; border-radius: 8px; background: hsl(var(--foreground)); color: hsl(var(--background)); font-weight: 600; }
+.skip-link:focus { top: 8px; }
+main:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* pugi:theme-scale start */
+/* Starter theme "cream-coffeehouse" (Cream Coffeehouse). Regenerated on every apply; edit the values, keep the names. */
+:root {
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 45px;
+  --text-4xl: 58px;
+  --leading-body: 1.5;
+  --leading-tight: 1.2;
+  --tracking-display: -0.01em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y: 64px;
+  --container-max: 1440px;
+  --container-gutter: 40px;
+  --radius-sm: 4px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px #d6dbde;
+  --elev-raised: 0 0 0.5px 0 rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.24);
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+@media (max-width: 1024px) {
+  :root { --section-y: 48px; }
+}
+@media (max-width: 640px) {
+  :root { --section-y: 32px; --container-gutter: 16px; }
+}
+h1, h2, h3, .font-display { letter-spacing: var(--tracking-display); line-height: var(--leading-tight); }
+body { line-height: var(--leading-body); }
+/* pugi:theme-scale end */

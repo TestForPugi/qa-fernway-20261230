@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * THESE VALUES ARE BARE HSL COMPONENTS, NOT COLOURS. Keep them that way.
+   *
+   * tailwind.config.ts consumes every one as `hsl(var(--name))`, so the value
+   * here must be the three components alone — `0 0% 100%`, never `#FFFFFF`,
+   * `white` or `hsl(0 0% 100%)`. A hex value produces `hsl(#FFFFFF)`, which is
+   * invalid, so the browser DROPS the declaration and the element keeps a
+   * TRANSPARENT background. The app does not turn black; it disappears, and
+   * whatever sits behind the page shows through.
+   *
+   * Measured live 2026-09-13 on expense-tracker-sep13: `--background` had been
+   * rewritten to `#FFFFFF`, and both `html` and `body` computed to
+   * `rgba(0, 0, 0, 0)`. The customer reported an app that looked transparent
+   * and changed with the surrounding theme. Nothing had made it dark — there
+   * was no background at all.
+   *
+   * To change a colour, convert it to HSL first and write the components.
+   */
+  :root {
+    --background: 42.9 21.2% 93.5%;
+    --foreground: 0 0% 12.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12.2%;
+    --primary: 157.9 100% 22.9%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 10% 92.2%;
+    --secondary-foreground: 157.5 13.6% 23.1%;
+    --muted: 30 10% 92.2%;
+    --muted-foreground: 40 1.5% 39.4%;
+    --accent: 135 16.7% 85.9%;
+    --accent-foreground: 0 0% 12.2%;
+    --destructive: 4 81.8% 43.1%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 202.5 10.8% 85.5%;
+    --input: 0 0% 90.6%;
+    --ring: 157.9 100% 22.9%;
+    --radius: 0.75rem;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12.2%;
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 0 0% 15.5%;
+    --warning: 44.6 96.9% 50.2%;
+    --warning-foreground: 0 0% 3.9%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /*
+   * The ground colour belongs on `html`, not only on `body`.
+   *
+   * A mobile browser paints the area a rubber-band overscroll exposes from the
+   * ROOT element, not from body. With the colour only on body, an app opened on
+   * a phone shows black bars above and below the content the moment the page is
+   * pulled — the app looks broken and it is only the backdrop. Reported from a
+   * real device, 2026-09-04.
+   */
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* `dvh` follows the browser chrome as it collapses; `vh` does not, which is
+     * what leaves a strip of dead space under a full-height layout on a phone. */
+    min-height: 100dvh;
+  }
+}
+
+/* A customer's logo is in the brand slot (lib/brand.ts sets <html data-brand-logo>): the template's own symbol,
+   badge or monogram (marked data-own-mark) steps aside everywhere, so nothing sits next to the logo. */
+:root[data-brand-logo] [data-own-mark] { display: none !important; }

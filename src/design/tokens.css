@@ -1,0 +1,93 @@
+/*
+ * Design tokens: the full contract on top of the brand slot (DESIGN-CONTRACT.md).
+ *
+ * Everything here sits under :where(:root), specificity zero: a template's own brand.css (:root) and theme.css
+ * always win, so adding this file changes no existing look. These are the defaults for the names a template does
+ * not define itself. When a customer's brand is injected, src/lib/brand.ts writes the exact, contrast-checked
+ * values inline on <html> and they beat both.
+ *
+ * Colour roles come from four inputs (--brand-primary, --brand-accent, --brand-ink, --brand-paper). The CSS
+ * fallbacks below are close approximations; the JS derivation (src/design/system.ts) is the contrast-safe one.
+ */
+:where(:root) {
+  /* ---- colour roles ---------------------------------------------------------------------------------------- */
+  --brand-surface: color-mix(in oklab, var(--brand-ink) 5%, var(--brand-paper));
+  /* A card lifted off the page (lighter than paper on a light page; refined below for dark ones). */
+  --brand-raised: color-mix(in oklab, var(--brand-paper) 45%, white);
+  --brand-border: color-mix(in oklab, var(--brand-ink) 15%, var(--brand-paper));
+  --brand-border-strong: color-mix(in oklab, var(--brand-ink) 48%, var(--brand-paper));
+  --brand-muted: color-mix(in oklab, var(--brand-ink) 70%, var(--brand-paper));
+  --brand-success: #1a7f45;
+  --brand-warn: #b86e00;
+  --brand-error: #d0342c;
+
+  /* Hover/pressed shades: a step toward the text colour (darker on light pages, lighter on dark ones). */
+  --brand-primary-hover: color-mix(in oklab, var(--brand-primary) 86%, var(--brand-ink));
+  --brand-accent-hover: color-mix(in oklab, var(--brand-accent) 86%, var(--brand-ink));
+  --brand-ink-hover: color-mix(in oklab, var(--brand-ink) 85%, var(--brand-paper));
+  --brand-paper-hover: color-mix(in oklab, var(--brand-ink) 6%, var(--brand-paper));
+  --brand-surface-hover: color-mix(in oklab, var(--brand-ink) 10%, var(--brand-paper));
+  --brand-muted-hover: var(--brand-ink);
+  --brand-border-hover: var(--brand-border-strong);
+  --brand-border-strong-hover: var(--brand-ink);
+  --brand-success-hover: color-mix(in oklab, var(--brand-success) 86%, var(--brand-ink));
+  --brand-warn-hover: color-mix(in oklab, var(--brand-warn) 86%, var(--brand-ink));
+  --brand-error-hover: color-mix(in oklab, var(--brand-error) 86%, var(--brand-ink));
+
+  /* A role as text on the page ground. */
+  --brand-primary-text: color-mix(in oklab, var(--brand-primary) 72%, var(--brand-ink));
+  --brand-accent-text: color-mix(in oklab, var(--brand-accent) 60%, var(--brand-ink));
+  --brand-success-text: color-mix(in oklab, var(--brand-success) 80%, var(--brand-ink));
+  --brand-warn-text: color-mix(in oklab, var(--brand-warn) 75%, var(--brand-ink));
+  --brand-error-text: color-mix(in oklab, var(--brand-error) 80%, var(--brand-ink));
+
+  /* On-colours: ink or paper, whichever the fill is not. (Refined below where relative colours work.) */
+  --brand-on-primary: var(--brand-paper);
+  --brand-on-accent: var(--brand-ink);
+  --brand-on-ink: var(--brand-paper);
+  --brand-on-paper: var(--brand-ink);
+  --brand-on-surface: var(--brand-ink);
+  --brand-on-muted: var(--brand-paper);
+  --brand-on-border: var(--brand-ink);
+  --brand-on-border-strong: var(--brand-paper);
+  --brand-on-success: #ffffff;
+  --brand-on-warn: #111111;
+  --brand-on-error: #ffffff;
+
+  /* ---- type ------------------------------------------------------------------------------------------------- */
+  /* --font-display, --font-body, --font-mono and --text-xs..--text-4xl live in theme.css (the starter's scale). */
+  --text-5xl: 72px;
+  --text-6xl: 96px;
+
+  /* ---- radius (theme.css has --radius-sm, --radius-lg, --radius-pill) ----------------------------------------- */
+  --radius-xs: 2px;
+  --radius-md: 8px;
+  --radius-xl: 24px;
+
+  /* ---- spacing (theme.css has --space-1..--space-12) ------------------------------------------------------------ */
+  --space-10: 40px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---- elevation -------------------------------------------------------------------------------------------- */
+  --shadow-1: 0 1px 2px color-mix(in oklab, var(--brand-ink) 8%, transparent);
+  --shadow-2: 0 2px 6px color-mix(in oklab, var(--brand-ink) 8%, transparent), 0 10px 28px -8px color-mix(in oklab, var(--brand-ink) 16%, transparent);
+  --shadow-3: 0 4px 12px color-mix(in oklab, var(--brand-ink) 10%, transparent), 0 28px 60px -16px color-mix(in oklab, var(--brand-ink) 26%, transparent);
+
+  /* ---- motion (durations/easing per personality live in motion.css; this scales the fx kit's movement) -------- */
+  --fx-intensity: 1;
+}
+
+/* Where relative colours work, an on-colour follows its fill's lightness: near-white on dark fills, near-black on light. */
+@supports (color: oklch(from red l c h)) {
+  :where(:root) {
+    /* Lifted card: a small step up in lightness on dark pages, most of the way to white on light ones. */
+    --brand-raised: oklch(from var(--brand-paper) calc(l + clamp(0.035, (l - 0.5) * 999, 0.6) * (1 - l)) calc(c * 0.6) h);
+    --brand-on-primary: oklch(from var(--brand-primary) clamp(0.13, (0.64 - l) * 999, 0.99) 0 0);
+    --brand-on-accent: oklch(from var(--brand-accent) clamp(0.13, (0.64 - l) * 999, 0.99) 0 0);
+    --brand-on-success: oklch(from var(--brand-success) clamp(0.13, (0.64 - l) * 999, 0.99) 0 0);
+    --brand-on-warn: oklch(from var(--brand-warn) clamp(0.13, (0.64 - l) * 999, 0.99) 0 0);
+    --brand-on-error: oklch(from var(--brand-error) clamp(0.13, (0.64 - l) * 999, 0.99) 0 0);
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Plume Hair & Nails",
+  "vars": {
+    "primary": [
+      "--berry",
+      "--ring:hsl"
+    ],
+    "accent": [
+      "--butter",
+      "--accent:hsl"
+    ],
+    "ink": [
+      "--plum",
+      "--foreground:hsl",
+      "--primary:hsl"
+    ],
+    "paper": [
+      "--paper",
+      "--card:hsl"
+    ]
+  },
+  "logoText": "Plume"
+}

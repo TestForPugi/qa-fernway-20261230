@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Incremental TypeScript state. Committing it is what made a broken app
+# report a green build: `tsc -b` trusts a stale .tsbuildinfo and SKIPS the
+# file that was just edited, while Publish builds clean in Docker and type-
+# checks everything. Measured 2026-08-30: an unused import left in
+# vite.config.ts passed locally and failed every publish with TS6133.
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

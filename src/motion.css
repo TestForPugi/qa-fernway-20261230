@@ -1,0 +1,527 @@
+/*
+ * THE SITE'S MOTION TOKENS. One rhythm for every effect and chart, like the
+ * palette and the font pair. The personality is `data-motion` on <html>
+ * (calm | lively | bold), copied from `.pugi/design/direction.json` → motion.
+ * Change a value here to tune the whole site; keep the names. Every wrapper in
+ * src/components/fx and src/components/charts reads them (fx/motion.ts).
+ * `data-motion="off"` is the settle after the intro, or the site's own switch (end
+ * of this file): the personality waits in `data-motion-was` and keeps its tokens;
+ * every loop holds where it is.
+ */
+:root,
+:root[data-motion="lively"] {
+  --motion-fast: 160ms;
+  --motion-base: 420ms;
+  --motion-slow: 900ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-stagger: 70ms;
+  --motion-distance: 24px;
+  --motion-parallax: 0.25;
+  --motion-tilt: 8;
+  --motion-bounce: 0.15;
+}
+:root[data-motion="calm"],
+:root[data-motion="off"][data-motion-was="calm"] {
+  --motion-fast: 180ms;
+  --motion-base: 560ms;
+  --motion-slow: 1200ms;
+  --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --motion-stagger: 90ms;
+  --motion-distance: 12px;
+  --motion-parallax: 0.12;
+  --motion-tilt: 0;
+  --motion-bounce: 0;
+}
+:root[data-motion="bold"],
+:root[data-motion="off"][data-motion-was="bold"] {
+  --motion-fast: 140ms;
+  --motion-base: 380ms;
+  --motion-slow: 800ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+  --motion-stagger: 55ms;
+  --motion-distance: 40px;
+  --motion-parallax: 0.45;
+  --motion-tilt: 12;
+  --motion-bounce: 0.3;
+}
+/* Reduced motion: nothing travels, nothing loops; a short fade may stay. */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root[data-motion] {
+    --motion-base: 200ms;
+    --motion-slow: 200ms;
+    --motion-stagger: 0ms;
+    --motion-distance: 0px;
+    --motion-parallax: 0;
+    --motion-tilt: 0;
+    --motion-bounce: 0;
+  }
+}
+
+/* Vertical rhythm: one section spacing for the whole page (64 px on phones, 96 px from 768 px). Every
+   section uses `section-space` (or py-16 md:py-24, the same values); no extra spacer divs or margins
+   between sections (showcase 08.11: uneven empty bands between sections). */
+:root { --section-space: 64px; --section-gap: 40px; }
+@media (min-width: 768px) { :root { --section-space: 96px; --section-gap: 56px; } }
+.section-space { padding-block: var(--section-space); }
+.section-gap > * + * { margin-top: var(--section-gap); }
+
+/* The light end of the palette in either theme: glare and highlights (TiltCard). */
+:root { --fx-glare: var(--background); }
+.dark { --fx-glare: var(--foreground); }
+
+/* The CSS-only polish pieces (fx/css.tsx): they read the same tokens. */
+/* Underline: draws in from the left, leaves to the right. */
+.fx-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--motion-base) var(--motion-ease);
+}
+.fx-underline:hover,
+.fx-underline:focus-visible { background-size: 100% 1px; background-position: 0 100%; }
+
+/* Lift: rises a little and its shadow deepens with the height. */
+.fx-lift {
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04), 0 2px 6px -2px hsl(var(--foreground) / 0.06);
+  transition: transform var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-lift:hover {
+    transform: translateY(calc(var(--motion-distance) / -6));
+    box-shadow: 0 2px 4px hsl(var(--foreground) / 0.04), 0 22px 44px -18px hsl(var(--foreground) / 0.28);
+  }
+}
+
+.fx-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.fx-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -50% auto -50% -60%;
+  width: 40%;
+  transform: translateX(0) rotate(20deg);
+  background: linear-gradient(90deg, transparent, hsl(var(--background) / 0.45), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fx-sheen:hover::after {
+    opacity: 1;
+    transform: translateX(420%) rotate(20deg);
+    transition: transform var(--motion-slow) var(--motion-ease), opacity var(--motion-fast) linear;
+  }
+}
+
+/* Soft edge masks (marquees, the testimonial wall). */
+.fx-fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* The wall's fade: a short soft edge (40 px) over the columns' own top padding, never over the first row's text. */
+.fx-wall-fade { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%); }
+.fx-fade-y { -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+
+@keyframes fx-marquee { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes fx-marquee-y { to { transform: translate3d(0, -50%, 0); } }
+.fx-marquee-track { display: flex; width: max-content; animation: fx-marquee var(--fx-marquee-duration, 40s) linear infinite; }
+.fx-marquee[data-vertical] .fx-marquee-track { flex-direction: column; width: auto; height: max-content; animation-name: fx-marquee-y; }
+.fx-marquee[data-reverse] .fx-marquee-track { animation-direction: reverse; }
+.fx-marquee:hover .fx-marquee-track,
+.fx-marquee:focus-within .fx-marquee-track,
+.fx-marquee[data-paused="true"] .fx-marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee-track { animation: none; width: auto; }
+  .fx-marquee-track > :first-child { flex-wrap: wrap; flex-shrink: 1; justify-content: center; row-gap: 1rem; padding-right: 0; max-width: 100%; }
+  .fx-marquee-track > [aria-hidden="true"] { display: none; }
+}
+
+/* Border beam: a light on a masked ring (only the border shows), turned by an animated angle. */
+@property --fx-beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes fx-beam { to { --fx-beam-angle: 360deg; } }
+.fx-beam { position: relative; isolation: isolate; box-shadow: inset 0 0 0 1px hsl(var(--border)); }
+.fx-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: var(--fx-beam-width, 1.5px);
+  background: conic-gradient(from var(--fx-beam-angle), transparent 0 62%, hsl(var(--accent) / 0.9) 80%, hsl(var(--primary)) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: fx-beam var(--fx-beam-duration, calc(var(--motion-slow) * 6)) linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .fx-beam::before { animation: none; background: hsl(var(--primary) / 0.5); } }
+
+/* Aurora: soft radial fields moved by transform only (no blur filter: cheap to paint). */
+@keyframes fx-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(7%, -5%, 0) scale(1.1); }
+  66% { transform: translate3d(-5%, 4%, 0) scale(0.95); }
+}
+.fx-aurora > span {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: fx-drift calc(var(--motion-slow) * 18) var(--motion-ease-in-out) infinite;
+}
+.fx-aurora > span:nth-child(2) { animation-delay: calc(var(--motion-slow) * -6); animation-direction: reverse; }
+.fx-aurora > span:nth-child(3) { animation-delay: calc(var(--motion-slow) * -12); }
+@media (prefers-reduced-motion: reduce) { .fx-aurora > span { animation: none; } }
+
+.fx-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.dark .fx-grain { mix-blend-mode: screen; opacity: 0.06; }
+
+/* MagneticButton: elements inside the button counter-move (depth). */
+.fx-magnetic > * > * { translate: var(--fx-mx, 0) var(--fx-my, 0); }
+
+/* ShimmerText (fx/text-fx.tsx): a light sweeps across the letters. */
+@keyframes fx-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.fx-shimmer-text {
+  background: linear-gradient(100deg, hsl(var(--muted-foreground)) 40%, hsl(var(--foreground)) 50%, hsl(var(--muted-foreground)) 60%) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-shimmer calc(var(--motion-slow) * 3.2) var(--motion-ease-in-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .fx-shimmer-text { animation: none; background: none; color: hsl(var(--foreground)); } }
+
+/* ShimmerButton (fx/buttons.tsx): an inner top highlight and a slow light sweep. */
+@keyframes fx-shimmer-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(320%) skewX(-20deg); } }
+.fx-shimmer-btn {
+  box-shadow: inset 0 1px 0 0 hsl(var(--primary-foreground) / 0.28), inset 0 -1px 0 0 hsl(var(--foreground) / 0.12), 0 6px 20px -8px hsl(var(--primary) / 0.65);
+}
+.fx-shimmer-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary-foreground) / 0.38), transparent);
+  animation: fx-shimmer-sweep calc(var(--motion-slow) * 4) var(--motion-ease-in-out) infinite;
+  pointer-events: none;
+}
+.fx-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, hsl(var(--primary-foreground) / 0.16), transparent 55%);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-shimmer-btn:hover { box-shadow: inset 0 1px 0 0 hsl(var(--primary-foreground) / 0.32), inset 0 -1px 0 0 hsl(var(--foreground) / 0.12), 0 10px 28px -8px hsl(var(--primary) / 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .fx-shimmer-btn::before { animation: none; opacity: 0; } }
+
+/* RollText (fx/buttons.tsx): the label rolls up to its copy when the `fx-roll` parent is hovered or focused. */
+.fx-roll-text { display: inline-block; overflow: hidden; vertical-align: top; height: 1.25em; height: 1lh; line-height: inherit; }
+.fx-roll-inner { display: flex; flex-direction: column; transition: transform var(--motion-base) var(--motion-ease); }
+.fx-roll-inner > span { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-roll:hover .fx-roll-inner { transform: translateY(-50%); }
+}
+.fx-roll:focus-visible .fx-roll-inner { transform: translateY(-50%); }
+@media (prefers-reduced-motion: reduce) {
+  .fx-roll-inner { transform: none !important; }
+  .fx-roll:hover .fx-roll-text, .fx-roll:focus-visible .fx-roll-text { color: hsl(var(--primary)); }
+}
+
+/* GlowGrid + GlowCard (fx/cards.tsx): one pointer light on the card borders, a faint spotlight inside. */
+.fx-glow-card { position: relative; isolation: isolate; }
+.fx-glow-card::before,
+.fx-glow-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-base) var(--motion-ease);
+}
+.fx-glow-card::before {
+  padding: 1px;
+  background: radial-gradient(var(--fx-glow-size, 360px) circle at var(--x, -999px) var(--y, -999px), hsl(var(--primary)), hsl(var(--primary) / 0.25) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 1;
+}
+.fx-glow-card::after {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(calc(var(--fx-glow-size, 360px) * 1.2) circle at var(--x, -999px) var(--y, -999px), hsl(var(--primary) / 0.07), transparent 60%);
+}
+.fx-glow-grid[data-live]:hover .fx-glow-card::before,
+.fx-glow-grid[data-live]:hover .fx-glow-card::after { opacity: 1; }
+.fx-glow-grid:not([data-live]) .fx-glow-card { border-color: hsl(var(--primary) / 0.22); }
+
+/* StackCards (fx/cards.tsx): each card pins a little lower than the last. */
+.fx-stack-slot { top: calc(var(--fx-stack-top, 96px) + var(--i, 0) * var(--fx-stack-offset, 24px)); margin-bottom: 22svh; }
+.fx-stack-slot:last-child { margin-bottom: 0; }
+@media (max-width: 767px) {
+  .fx-stack-slot { top: calc(var(--fx-stack-top, 96px) * 0.75 + var(--i, 0) * var(--fx-stack-offset, 24px) * 0.5); margin-bottom: 14svh; }
+}
+
+/* TestimonialWall (fx/cards.tsx): columns drift up at their own speeds and pause on hover. */
+@keyframes fx-wall { to { transform: translate3d(0, -50%, 0); } }
+.fx-wall { height: var(--fx-wall-height, 680px); overflow: hidden; }
+.fx-wall-track { animation: fx-wall var(--fx-wall-duration, 40s) linear infinite; }
+.fx-wall-track[data-reverse] { animation-direction: reverse; }
+.fx-wall:hover .fx-wall-track,
+.fx-wall:focus-within .fx-wall-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-wall { height: auto; -webkit-mask-image: none; mask-image: none; }
+  .fx-wall-track { animation: none; }
+  .fx-wall-track > [aria-hidden="true"] { display: none; }
+}
+
+/* LogoCloud (fx/cards.tsx): grey and dim until hovered (desktop). */
+.fx-logo { filter: grayscale(1); opacity: 0.6; transition: filter var(--motion-base) var(--motion-ease), opacity var(--motion-base) var(--motion-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .fx-logo:hover { filter: none; opacity: 1; }
+}
+
+/* AnimatedBeam (fx/beam.tsx): one pulse of light travels the normalised path. */
+@keyframes fx-pulse { from { stroke-dashoffset: 0.25; } to { stroke-dashoffset: -1; } }
+.fx-beam-pulse { stroke-dasharray: 0.18 1.32; stroke-dashoffset: 0.18; filter: drop-shadow(0 0 3px hsl(var(--primary) / 0.9)); animation: fx-pulse var(--fx-pulse-duration, 4s) var(--motion-ease-in-out) var(--fx-pulse-delay, 0s) infinite; }
+.fx-beam-pulse[data-reverse] { animation-direction: reverse; }
+/* BeamHub: a node glows softly when its light arrives (the same period and delay as its wire). */
+@keyframes fx-beam-node { 0%, 70%, 100% { box-shadow: 0 10px 24px -14px hsl(var(--foreground) / 0.45); } 80% { box-shadow: 0 0 0 4px hsl(var(--primary) / 0.18), 0 10px 28px -10px hsl(var(--primary) / 0.6); } }
+.fx-beam-node { animation: fx-beam-node var(--fx-pulse-duration, 4s) linear var(--fx-pulse-delay, 0s) infinite; }
+@media (prefers-reduced-motion: reduce) { .fx-beam-pulse, .fx-beam-node { animation: none; } .fx-beam-pulse { display: none; } }
+
+/* OrbitRings (fx/orbit.tsx): rings turn, items counter-turn to stay upright; hover pauses. */
+@keyframes fx-orbit { to { transform: rotate(1turn); } }
+@keyframes fx-orbit-counter { to { transform: rotate(-1turn); } }
+.fx-orbit-spin { animation: fx-orbit var(--fx-orbit-duration, 30s) linear infinite; }
+.fx-orbit-counter { animation: fx-orbit-counter var(--fx-orbit-duration, 30s) linear infinite; }
+.fx-orbit-spin[data-reverse] { animation-direction: reverse; }
+.fx-orbit-counter[data-reverse] { animation-direction: reverse; }
+.fx-orbit:hover .fx-orbit-spin,
+.fx-orbit:hover .fx-orbit-counter { animation-play-state: paused; }
+.fx-orbit-chip {
+  box-shadow: 0 1px 0 hsl(var(--background) / 0.8) inset, 0 10px 24px -14px hsl(var(--foreground) / 0.45);
+  transition: transform var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-orbit-chip:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 1px 0 hsl(var(--background) / 0.8) inset, 0 16px 30px -14px hsl(var(--primary) / 0.5); }
+}
+@keyframes fx-orbit-light { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.fx-orbit-light { stroke-dasharray: 14 86; animation: fx-orbit-light var(--fx-orbit-duration, 14s) linear infinite; }
+@media (prefers-reduced-motion: reduce) { .fx-orbit-spin, .fx-orbit-counter, .fx-orbit-light { animation: none; } .fx-orbit-light { opacity: 0; } }
+
+/* ---------------------------------------------------------------- second wave (fx/hero-fx, words, ui-fx, micro) */
+
+/* TypeMaskHero: a living colour field seen through the letters. The wall is the page colour; the letters knock out of
+   it (screen on a light page, multiply on a dark one), so the word is a window and the field moves inside it. */
+.fx-field { background: hsl(var(--primary)); }
+.fx-field > span { position: absolute; border-radius: 9999px; will-change: transform; animation: fx-field-a calc(var(--motion-slow) * 15) var(--motion-ease-in-out) infinite alternate; animation-play-state: paused; }
+.fx-field[data-play] > span { animation-play-state: running; }
+.fx-field-1 { left: -25%; top: -35%; width: 85%; height: 120%; background: radial-gradient(closest-side, hsl(var(--accent)), hsl(var(--accent) / 0.4) 55%, transparent); }
+.fx-field > .fx-field-2 { right: -30%; bottom: -45%; width: 90%; height: 130%; background: radial-gradient(closest-side, hsl(var(--secondary)), hsl(var(--secondary) / 0.35) 55%, transparent); animation-name: fx-field-b; animation-duration: calc(var(--motion-slow) * 19); }
+.fx-field > .fx-field-3 { left: 20%; top: 10%; width: 55%; height: 75%; background: radial-gradient(closest-side, hsl(var(--background) / 0.45), transparent); animation-name: fx-field-c; animation-duration: calc(var(--motion-slow) * 11); }
+.fx-field > .fx-field-4 { left: -10%; bottom: -50%; width: 70%; height: 95%; background: radial-gradient(closest-side, hsl(var(--foreground) / 0.55), transparent); animation-duration: calc(var(--motion-slow) * 23); animation-direction: alternate-reverse; }
+@keyframes fx-field-a { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); } 50% { transform: translate3d(22%, 14%, 0) rotate(40deg) scale(1.2); } 100% { transform: translate3d(8%, 30%, 0) rotate(-10deg) scale(0.9); } }
+@keyframes fx-field-b { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-26%, -18%, 0) scale(1.15); } 100% { transform: translate3d(-10%, -32%, 0) scale(0.95); } }
+@keyframes fx-field-c { 0% { transform: translate3d(-20%, 10%, 0) scale(0.9); } 100% { transform: translate3d(35%, -15%, 0) scale(1.25); } }
+.fx-typemask { background: hsl(var(--background)); color: #000; mix-blend-mode: screen; }
+.dark .fx-typemask { color: #fff; mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: reduce) { .fx-field > span { animation: none; } }
+
+/* TiltStack: a slow sway while on screen; layers cast soft shadows down the stack. */
+@keyframes fx-sway { 0%, 100% { transform: rotateZ(-1.5deg) translateY(0); } 50% { transform: rotateZ(1.5deg) translateY(-8px); } }
+.fx-stack-sway[data-play] { animation: fx-sway calc(var(--motion-slow) * 9) var(--motion-ease-in-out) infinite; }
+.fx-stack-layer { box-shadow: 0 1px 0 hsl(var(--background) / 0.6) inset, 0 30px 60px -30px hsl(var(--foreground) / 0.45); }
+@media (prefers-reduced-motion: reduce) { .fx-stack-sway[data-play] { animation: none; } }
+
+/* KineticGrid: columns of photos drifting up and down. */
+.fx-kgrid-col { animation: fx-marquee-y 46s linear infinite; animation-play-state: paused; }
+.fx-kgrid[data-play] .fx-kgrid-col { animation-play-state: running; }
+.fx-kgrid-col[data-reverse] { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .fx-kgrid-col { animation: none; } }
+
+/* LetterboxReveal: the shot settles slowly after the bars open. */
+@keyframes fx-kenburns { from { transform: scale(1.18); } to { transform: scale(1.03); } }
+.fx-kenburns { animation: fx-kenburns calc(var(--motion-slow) * 11) var(--motion-ease) both; }
+@media (prefers-reduced-motion: reduce) { .fx-kenburns { animation: none; } }
+
+/* Typewriter caret. */
+@keyframes fx-caret { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
+.fx-caret { animation: fx-caret 1.05s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .fx-caret { animation: none; } }
+
+/* HighlightSweep: the marker sweeps behind each <Mark> in turn (across line breaks). */
+.fx-mark {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  background-image: linear-gradient(hsl(var(--primary) / 0.32), hsl(var(--primary) / 0.32));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 0.38em;
+  transition: background-size calc(var(--motion-slow) * 1.1) var(--motion-ease-in-out), color var(--motion-base) var(--motion-ease);
+  transition-delay: calc(var(--fx-i, 0) * 260ms + 150ms);
+}
+.fx-sweep[data-on] .fx-mark { background-size: 100% 0.38em; }
+.fx-sweep[data-variant="block"] .fx-mark { background-image: linear-gradient(hsl(var(--primary)), hsl(var(--primary))); background-position: 0 50%; background-size: 0% 100%; padding: 0 0.12em; margin: 0 -0.04em; }
+.fx-sweep[data-variant="block"][data-on] .fx-mark { background-size: 100% 100%; color: hsl(var(--primary-foreground)); }
+@media (prefers-reduced-motion: reduce) {
+  .fx-mark { transition: none; background-size: 100% 0.38em; }
+  .fx-sweep[data-variant="block"] .fx-mark { background-size: 100% 100%; color: hsl(var(--primary-foreground)); }
+}
+
+/* BentoGrid: tiles arrive in turn; the tile under the pointer lifts and its picture leans toward it. */
+.fx-bento { transition: transform var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease), border-color var(--motion-base) var(--motion-ease), opacity var(--motion-slow) var(--motion-ease); }
+.fx-bento::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--motion-base) var(--motion-ease); background: radial-gradient(360px circle at var(--fx-lx, 50%) var(--fx-ly, 50%), hsl(var(--primary) / 0.14), transparent 60%); }
+.fx-bento-visual > * { transition: transform var(--motion-slow) var(--motion-ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-bento-grid:not([data-on]) > .fx-bento { opacity: 0; transform: translateY(var(--motion-distance)); }
+  .fx-bento-grid[data-on] > .fx-bento { transition-delay: calc(var(--fx-i, 0) * var(--motion-stagger)); }
+  @media (hover: hover) and (pointer: fine) {
+    .fx-bento:hover, .fx-bento[data-hot] { transform: translateY(-6px); border-color: hsl(var(--primary) / 0.35); box-shadow: 0 30px 60px -32px hsl(var(--foreground) / 0.4); transition-delay: 0s; }
+    .fx-bento:hover::after, .fx-bento[data-hot]::after { opacity: 1; }
+    .fx-bento:hover .fx-bento-visual > *, .fx-bento[data-hot] .fx-bento-visual > * { transform: translate(calc(var(--fx-px, 0) * 14px), calc(var(--fx-py, 0) * 14px)) scale(1.05); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .fx-bento:hover { border-color: hsl(var(--primary) / 0.45); } }
+
+/* FlipCard: the inner turns over; under reduced motion the faces cross-fade. */
+.fx-flip-inner { transition: transform calc(var(--motion-slow) * 0.95) var(--motion-ease); }
+.fx-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fx-flip-back { transform: rotateY(180deg); }
+.fx-flip[data-flipped] .fx-flip-inner { transform: rotateY(180deg); }
+.fx-flip[data-reduced] .fx-flip-inner, .fx-flip[data-reduced][data-flipped] .fx-flip-inner { transform: none; }
+.fx-flip[data-reduced] .fx-flip-back { transform: none; opacity: 0; transition: opacity var(--motion-base) linear; }
+.fx-flip[data-reduced][data-flipped] .fx-flip-back { opacity: 1; }
+
+/* Accordion: the panel's height eases open (grid rows 0fr -> 1fr), the answer rises in, the plus turns to a minus. */
+.fx-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--motion-base) var(--motion-ease); }
+.fx-acc[data-open] .fx-acc-panel { grid-template-rows: 1fr; }
+.fx-acc-body { opacity: 0; transform: translateY(calc(var(--motion-distance) / -3)); transition: opacity var(--motion-base) var(--motion-ease), transform var(--motion-base) var(--motion-ease); }
+.fx-acc[data-open] .fx-acc-body { opacity: 1; transform: none; transition-delay: calc(var(--motion-fast) * 0.6); }
+.fx-acc-bar { transition: transform var(--motion-base) var(--motion-ease); }
+.fx-acc[data-open] .fx-acc-bar { transform: translate(-50%, -50%) rotate(90deg); }
+.fx-acc-icon { transition: background-color var(--motion-base) var(--motion-ease), color var(--motion-base) var(--motion-ease), border-color var(--motion-base); }
+.fx-acc[data-open] .fx-acc-icon { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); }
+@media (prefers-reduced-motion: reduce) { .fx-acc-panel, .fx-acc-body, .fx-acc-bar { transition: none; } }
+
+/* View transitions (micro.tsx viewTransition): a fade that settles, or a circle opening from the click. */
+@keyframes fx-vt-out { to { opacity: 0; transform: scale(0.985); } }
+@keyframes fx-vt-in { from { opacity: 0; transform: translateY(10px) scale(1.01); } }
+@keyframes fx-vt-circle { from { clip-path: circle(0 at var(--fx-vt-x, 50%) var(--fx-vt-y, 50%)); } to { clip-path: circle(var(--fx-vt-r, 150vmax) at var(--fx-vt-x, 50%) var(--fx-vt-y, 50%)); } }
+:root[data-fx-vt="fade"]::view-transition-old(root) { animation: fx-vt-out calc(var(--motion-base) * 0.7) var(--motion-ease) both; }
+:root[data-fx-vt="fade"]::view-transition-new(root) { animation: fx-vt-in var(--motion-base) var(--motion-ease) both; }
+:root[data-fx-vt="circle"]::view-transition-old(root) { animation: none; }
+:root[data-fx-vt="circle"]::view-transition-new(root) { animation: fx-vt-circle calc(var(--motion-slow) * 0.9) var(--motion-ease-in-out) both; }
+
+/* SmoothAnchors: where the visitor landed, briefly. */
+@keyframes fx-landed { 0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); background-color: hsl(var(--primary) / 0.12); } 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); background-color: transparent; } }
+.fx-landed { animation: fx-landed 1.4s var(--motion-ease) both; border-radius: calc(var(--radius) * 0.6); }
+.fx-landed:focus { outline: none; }
+
+/* SubmitButton: one box, four states. */
+.fx-submit > span:not(.sr-only) { transition: opacity var(--motion-fast) linear, transform var(--motion-base) var(--motion-ease); }
+.fx-submit .fx-submit-spin, .fx-submit .fx-submit-done, .fx-submit .fx-submit-error { opacity: 0; transform: translateY(8px); }
+.fx-submit[data-state="loading"] .fx-submit-label, .fx-submit[data-state="success"] .fx-submit-label, .fx-submit[data-state="error"] .fx-submit-label { opacity: 0; transform: translateY(-8px); }
+.fx-submit[data-state="loading"] .fx-submit-spin { opacity: 1; transform: none; animation: fx-orbit 0.8s linear infinite; }
+.fx-submit[data-state="success"] .fx-submit-done { opacity: 1; transform: none; }
+.fx-submit[data-state="success"] .fx-submit-done path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-draw var(--motion-slow) var(--motion-ease) 0.08s forwards; }
+.fx-submit[data-state="error"] { background: hsl(0 72% 50%); color: #fff; animation: fx-shake 0.42s var(--motion-ease) 1; }
+.fx-submit[data-state="error"] .fx-submit-error { opacity: 1; transform: none; }
+.fx-submit[data-state="loading"] { cursor: progress; }
+@keyframes fx-draw { to { stroke-dashoffset: 0; } }
+@keyframes fx-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+
+/* Toasts: rise in with a drawn icon, a thin bar shows the time left. */
+@keyframes fx-toast-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@keyframes fx-toast-out { to { opacity: 0; transform: translateY(8px) scale(0.97); } }
+.fx-toast { position: relative; overflow: hidden; animation: fx-toast-in var(--motion-base) var(--motion-ease) both; }
+.fx-toast[data-leaving] { animation: fx-toast-out calc(var(--motion-base) * 0.7) var(--motion-ease) both; }
+.fx-toast::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: hsl(var(--primary) / 0.5); transform-origin: left; animation: fx-toast-time var(--fx-toast-ms, 4200ms) linear both; }
+@keyframes fx-toast-time { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.fx-toast-icon { background: hsl(var(--primary) / 0.14); color: hsl(var(--primary)); }
+.fx-toast[data-tone="success"] .fx-toast-icon { background: hsl(152 60% 42% / 0.16); color: hsl(152 62% 36%); }
+.dark .fx-toast[data-tone="success"] .fx-toast-icon { color: hsl(152 55% 58%); }
+.fx-toast[data-tone="error"] .fx-toast-icon { background: hsl(0 72% 50% / 0.14); color: hsl(0 72% 50%); }
+.fx-toast-icon path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-draw var(--motion-slow) var(--motion-ease) 0.15s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-submit > span:not(.sr-only) { transform: none !important; }
+  .fx-submit[data-state="loading"] .fx-submit-spin { animation: none; border-right-color: currentColor; opacity: 0.6; }
+  .fx-submit[data-state="error"] { animation: none; }
+  .fx-toast { animation-name: fx-fade-only; }
+  .fx-toast[data-leaving] { animation-name: fx-fade-out; }
+  .fx-toast::after { animation: none; display: none; }
+  .fx-toast-icon path, .fx-submit-done path { animation: none; stroke-dashoffset: 0; }
+  .fx-landed { animation-duration: 2.2s; }
+}
+@keyframes fx-fade-only { from { opacity: 0; } }
+@keyframes fx-fade-out { to { opacity: 0; } }
+
+/* ---------------------------------------------------------------- Motion settles by itself (WCAG 2.2.2)
+   No page-wide pause button: fx/motion.ts puts data-motion="off" on <html> once the light loops have played their
+   intro (under five seconds), or when the site's own switch stops motion. Every loop below then holds where it is, in
+   the same box and the same frame: the settle never jumps or moves the page. Scroll-driven effects and entrances are
+   the visitor's own movement and stay. When you add a looping class to this file, add its line here too (a test
+   checks every `infinite` animation has one). */
+:root[data-motion="off"] .fx-marquee-track { animation-play-state: paused; }
+:root[data-motion="off"] .fx-beam::before { animation-play-state: paused; }
+:root[data-motion="off"] .fx-aurora > span { animation-play-state: paused; }
+:root[data-motion="off"] .fx-shimmer-text { animation-play-state: paused; }
+:root[data-motion="off"] .fx-shimmer-btn::before { animation-play-state: paused; opacity: 0; transition: opacity var(--motion-slow) var(--motion-ease); }
+:root[data-motion="off"] .fx-wall-track { animation-play-state: paused; }
+/* A held row or wall stays whole: what its frame clips is reached by scrolling it (Codex on #683). */
+:root[data-motion="off"] .fx-marquee:not([data-vertical]) { overflow-x: auto; }
+:root[data-motion="off"] .fx-marquee[data-vertical],
+:root[data-motion="off"] .fx-wall { overflow-y: auto; }
+:root[data-motion="off"] .fx-beam-pulse { animation-play-state: paused; opacity: 0; transition: opacity var(--motion-slow) var(--motion-ease); }
+:root[data-motion="off"] .fx-beam-node { animation-play-state: paused; }
+:root[data-motion="off"] .fx-orbit-spin,
+:root[data-motion="off"] .fx-orbit-counter { animation-play-state: paused; }
+:root[data-motion="off"] .fx-orbit-light { animation-play-state: paused; opacity: 0; transition: opacity var(--motion-slow) var(--motion-ease); }
+:root[data-motion="off"] .fx-field > span { animation-play-state: paused; }
+:root[data-motion="off"] .fx-stack-sway[data-play] { animation-play-state: paused; }
+:root[data-motion="off"] .fx-kgrid-col { animation-play-state: paused; }
+:root[data-motion="off"] .fx-kenburns { animation-play-state: paused; }
+:root[data-motion="off"] .fx-caret { animation: none; opacity: 1; }
+
+/* A film's or a 3D scene's own pause button (fx/motion.ts ScenePauseButton): inside its frame, bottom right, small
+   and quiet over the picture; 40 px for a thumb. Never fixed to the page. */
+.fx-scene-pause {
+  position: absolute;
+  z-index: 20;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.38);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.72;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--motion-fast) linear, background-color var(--motion-fast) linear;
+}
+.fx-scene-pause:hover,
+.fx-scene-pause:focus-visible { opacity: 1; background: rgb(0 0 0 / 0.55); }
+.fx-scene-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.fx-scene-pause svg { width: 14px; height: 14px; flex: none; }
+@media (forced-colors: active) { .fx-scene-pause { border-color: ButtonText; background: ButtonFace; color: ButtonText; } }
+@media print { .fx-scene-pause { display: none; } }
